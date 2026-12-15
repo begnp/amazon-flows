@@ -1,0 +1,21 @@
+{
+  "name": "amazon-flows",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/begnp/amazon-flows.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/begnp/amazon-flows/issues"
+  },
+  "homepage": "https://github.com/begnp/amazon-flows#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}
