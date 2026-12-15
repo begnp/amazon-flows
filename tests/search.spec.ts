@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test"
 
 test('utiliza a barra de pesquisa para encontrar produtos', async ({ page }) => {
 
-    const productName: string = 'echo dot'
+    const productName: string = 'Echo Dot'
     await page.goto('/')
 
     const searchTextBox = page.locator('input[id="twotabsearchtextbox"]')
