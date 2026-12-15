@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test"
 
 
-test.only('utiliza a barra de pesquisa para encontrar produtos', async ({ page }) => {
+test('utiliza a barra de pesquisa para encontrar produtos', async ({ page }) => {
 
     const productName: string = 'echo dot'
     await page.goto('/')
