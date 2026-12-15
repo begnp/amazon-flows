@@ -1,0 +1,32 @@
+{
+    "livro1": {
+        "name": "O Pequeno Príncipe",
+        "url": "https://a.co/d/0arWgBJe",
+        "price": 11.01
+    },
+    "livro2": {
+        "name": "Moby Dick",
+        "url": "https://a.co/d/03CQwqsX",
+        "price": 37.42
+    },
+    "eletronico1": {
+        "name": "Echo Dot",
+        "url": "https://a.co/d/01RieszR",
+        "price": 389.00
+    },
+    "eletronico2": {
+        "name": "Mouse sem fio Logitech",
+        "url": "https://a.co/d/0dZJR1kD",
+        "price": 44.91
+    },
+    "esportivo1": {
+        "name": "Bolas de Tênis",
+        "url": "https://a.co/d/05luP6CK",
+        "price": 39.90
+    },
+    "esportivo2": {
+        "name": "Camiseta Dry Fit",
+        "url": "https://a.co/d/0jlvQE6F",
+        "price": 61.65
+    }
+}
