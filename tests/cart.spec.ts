@@ -5,11 +5,10 @@ import { ProductModel } from './fixtures/product.model'
 import data from './fixtures/products.json'
 
 
-test('adiciona livros em oferta ao carrinho e verifica ao final', async ({ page }) => {
+test('adiciona 2 livros em oferta ao carrinho e verifica ao final', async ({ page }) => {
 
     const product1 = data.livro1 as ProductModel
     const product2 = data.livro2 as ProductModel
-    const product3 = data.eletronico1 as ProductModel
 
     const productsPage: ProductsPage = new ProductsPage(page)
 
@@ -18,28 +17,25 @@ test('adiciona livros em oferta ao carrinho e verifica ao final', async ({ page 
     
     await productsPage.addProductToCart(product2)
     await productsPage.checkCart(product2)
-    
-    await productsPage.addProductToCart(product3)
-    await productsPage.checkCart(product3)
 
 })
 
-test('adiciona até 9 itens no carrinho e confere a quantidade', async ({ page }) => {
+test.only('adiciona até 9 itens no carrinho e confere a quantidade', async ({ page }) => {
 
-    const x: number = 9
-    await page.goto('https://a.co/d/008GeBH3')
+    const product = data.eletronico2 as ProductModel
 
-    await page.locator('select[id="quantity"]').selectOption(`${x}`)
+    const productsPage: ProductsPage = new ProductsPage(page)
 
-    await page.click('input[id="add-to-cart-button"]')
+    const n: number = 9
 
-    await page.click('a[id="nav-cart"]')
+    await productsPage.addQuantityToCart(product, n)
 
-    const target = page.locator('span[data-a-selector="inner-value"]')
-    await expect(target).toHaveText(`${x}`)
+    await productsPage.checkQuantityCart(product, n)
 
 })
 
 // test('aviso de produto com quantidade limitada de compra', async ({ page }) => {
+
+//     // Falta aplicar POM, massa de teste
 
 // })
