@@ -14,13 +14,13 @@ test('adiciona 2 livros em oferta ao carrinho e verifica ao final', async ({ pag
 
     await productsPage.addProductToCart(product1)
     await productsPage.checkCart(product1)
-    
+
     await productsPage.addProductToCart(product2)
     await productsPage.checkCart(product2)
 
 })
 
-test.only('adiciona até 9 itens no carrinho e confere a quantidade', async ({ page }) => {
+test('adiciona até 9 unidades do mesmo produto no carrinho e confere a quantidade', async ({ page }) => {
 
     const product = data.eletronico2 as ProductModel
 
@@ -34,8 +34,16 @@ test.only('adiciona até 9 itens no carrinho e confere a quantidade', async ({ p
 
 })
 
-// test('aviso de produto com quantidade limitada de compra', async ({ page }) => {
+test('aviso de produto com quantidade limitada de compra', async ({ page }) => {
 
-//     // Falta aplicar POM, massa de teste
+    const product = data.livro1 as ProductModel
 
-// })
+    const productsPage: ProductsPage = new ProductsPage(page)
+
+    await productsPage.addProductToCart(product)
+
+    await productsPage.addProductToCart(product)
+
+    await productsPage.checkAlert('Não foi possível adicionar o item ao carrinho')
+
+})

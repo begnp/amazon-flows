@@ -6,7 +6,7 @@ import data from './fixtures/products.json'
 
 test('utiliza a barra de pesquisa para encontrar produtos e verifica os resultados', async ({ page }) => {
 
-    const product = data.eletronico2 as ProductModel
+    const product = data.eletronico1 as ProductModel
 
     const searchPage: SearchPage = new SearchPage(page)
 

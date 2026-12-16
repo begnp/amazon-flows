@@ -47,4 +47,9 @@ export class ProductsPage {
         await expect(target).toHaveText(`${quantity}`)
     }
 
+    async checkAlert(message: string) {
+        const alert = this.page.locator('//*[contains(@id, "MSG_FAILURE")]')
+        await expect(alert).toContainText(message)
+    }
+
 }
