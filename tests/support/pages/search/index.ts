@@ -17,8 +17,7 @@ export class SearchPage {
     }
 
     async checkResult(product: ProductModel) {
-        const target = this.page.locator('div[data-cel-widget="search_result_2"]')
-        // const target = this.page.locator('div[class*="search-results"]')
-        await expect(target).toContainText(product.name, { ignoreCase: true })
+        const target = this.page.locator('div[class*="s-result-list s-search-results"]')
+        await expect(target).toContainText(product.name)
     }
 }
