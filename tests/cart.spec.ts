@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test } from '@playwright/test'
 
 import { ProductsPage } from './support/pages/cart'
 import { ProductModel } from './fixtures/product.model'
@@ -50,3 +50,20 @@ test('alerta de produto com quantidade limitada para compra', async ({ page }) =
     await productsPage.checkQuantityCart(product, 1)
 
 })
+
+test('verifica o calculo do valor total', async ({ page }) => {
+
+    const product1 = data.esportivo1 as ProductModel
+    const product2 = data.esportivo2 as ProductModel
+
+    const productsPage: ProductsPage = new ProductsPage(page)
+
+    await productsPage.addProductToCart(product1)
+
+    await productsPage.addProductToCart(product2)
+
+    await productsPage.checkTotal()
+
+})
+
+// test ('retira itens do carrinho e salva para mais tarde', ({page}) => {})
