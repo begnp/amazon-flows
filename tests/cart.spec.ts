@@ -34,7 +34,7 @@ test('adiciona até 9 unidades do mesmo produto no carrinho e confere a quantida
 
 })
 
-test('aviso de produto com quantidade limitada de compra', async ({ page }) => {
+test('alerta de produto com quantidade limitada para compra', async ({ page }) => {
 
     const product = data.livro1 as ProductModel
 
@@ -42,8 +42,11 @@ test('aviso de produto com quantidade limitada de compra', async ({ page }) => {
 
     await productsPage.addProductToCart(product)
 
-    await productsPage.addProductToCart(product)
+    for (let i = 0; i < 3; i++) {
+        await productsPage.addProductToCart(product)
+        await productsPage.checkAlert('Não foi possível adicionar o item ao carrinho')
+    }
 
-    await productsPage.checkAlert('Não foi possível adicionar o item ao carrinho')
+    await productsPage.checkQuantityCart(product, 1)
 
 })
