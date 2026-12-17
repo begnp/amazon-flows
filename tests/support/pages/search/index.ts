@@ -20,4 +20,14 @@ export class SearchPage {
         const target = this.page.locator('div[class*="s-result-list s-search-results"]')
         await expect(target).toContainText(product.name)
     }
+
+    async selectFirstSuggestion() {
+        await this.page.goto('/')
+            
+        const searchTextBox = this.page.locator('input[id="twotabsearchtextbox"]')
+        await searchTextBox.click()
+
+        const firstSuggestion = this.page.locator('div[id*="autocomplete-results-container"]').locator('div[id="sac-suggestion-row-1"]')
+        await firstSuggestion.click()
+    }
 }

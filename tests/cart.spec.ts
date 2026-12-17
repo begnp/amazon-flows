@@ -4,13 +4,16 @@ import { ProductsPage } from './support/pages/cart'
 import { ProductModel } from './fixtures/product.model'
 import data from './fixtures/products.json'
 
+let productsPage: ProductsPage
+
+test.beforeEach(({ page }) => {
+    productsPage = new ProductsPage(page)
+})
 
 test('adiciona 2 livros em oferta ao carrinho e verifica ao final', async ({ page }) => {
 
     const product1 = data.livro1 as ProductModel
     const product2 = data.livro2 as ProductModel
-
-    const productsPage: ProductsPage = new ProductsPage(page)
 
     await productsPage.addProductToCart(product1)
     await productsPage.checkCart(product1)
@@ -24,8 +27,6 @@ test('adiciona até 9 unidades do mesmo produto no carrinho e confere a quantida
 
     const product = data.eletronico2 as ProductModel
 
-    const productsPage: ProductsPage = new ProductsPage(page)
-
     const n: number = 9
 
     await productsPage.addQuantityToCart(product, n)
@@ -37,8 +38,6 @@ test('adiciona até 9 unidades do mesmo produto no carrinho e confere a quantida
 test('alerta de produto com quantidade limitada para compra', async ({ page }) => {
 
     const product = data.livro1 as ProductModel
-
-    const productsPage: ProductsPage = new ProductsPage(page)
 
     await productsPage.addProductToCart(product)
 
@@ -55,8 +54,6 @@ test('verifica o calculo do valor total', async ({ page }) => {
 
     const product1 = data.esportivo1 as ProductModel
     const product2 = data.esportivo2 as ProductModel
-
-    const productsPage: ProductsPage = new ProductsPage(page)
 
     await productsPage.addProductToCart(product1)
 
